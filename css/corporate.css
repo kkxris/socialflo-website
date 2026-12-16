@@ -735,3 +735,26 @@ footer .footer-col p { color: rgba(248, 251, 255, 0.6) !important; }
 
 /* Experts background: back to the scattered brand-icon pattern */
 #experts { background: #f8fbff url('../assets/px/pattern-experts.png') 0 0 / 420px 420px repeat; }
+
+
+/* ===== Solid brand-deck colours only: no tints. Secondary text Deep Espresso / Sky Blue, hairlines Sky Blue / Cornflower ===== */
+:root { --muted: #261f19; --border: #a9defe; }
+#contact .corp-form { background-color: #161616; }
+footer .footer-grid a, footer .footer-col ul li a, footer a.logo, footer .logo-word, footer a { color: #f8fbff; }
+footer .footer-col p { color: #a9defe !important; }
+footer .footer-col h5, footer .footer-bottom span, footer p, footer h5, footer .footer-bottom { color: #a9defe; }
+#contact p, #contact label, #contact.corp-bottom form label, #contact.corp-bottom .field label { color: #f8fbff; }
+#corp-hero .sub { color: #f8fbff; }
+.logo-marquee { border-color: #a9defe; }
+.fb-who, #proof .corp-head p { color: #261f19; }
+.fb-cols .fb-card { border-color: #f8fbff; }
+.fb-cols .fb-card.feature { border-color: #125dd6; }
+.fb-cols .fb-card figcaption { border-top-color: #a9defe; }
+.fb-card.feature .fb-who { color: #f8fbff; }
+.fb-cols .fb-card.feature figcaption { border-top-color: #5888ea; }
+#experts .ex-grid { border-top-color: #a9defe; }
+#experts .ex-card { border-bottom-color: #a9defe; }
+#experts .ex-role { color: #261f19; }
+#facts .facts { border-top-color: #161616; }
+#facts .facts li + li { border-left-color: #a9defe; }
+@media (max-width: 900px) { #facts .facts li, #facts .facts li + li { border-bottom-color: #a9defe; } }
