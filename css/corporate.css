@@ -674,12 +674,17 @@ div.ws-learn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7
 
 
 /* ===== Experts: yellow band behind the heading only; rest of the section off-white as before ===== */
-#experts { background-color: #f8fbff; padding-top: 0; }
-#experts .corp-head { max-width: none; margin: 0 0 36px; padding: 34px 0 32px; background: var(--butter); box-shadow: 0 0 0 100vmax var(--butter); clip-path: inset(0 -100vmax); }
+#experts { background-color: #f8fbff; }
 #experts .corp-head h2 { margin: 0; }
 #experts .ex-grid { border-top-color: #dce3ef; }
 #experts .ex-card { border-bottom-color: #dce3ef; }
 #experts .ex-role { color: var(--muted); }
 #experts .ex-led { color: var(--cobalt); }
 #experts .ex-card .ex-photo { background: #edf2fa; }
-#experts { scroll-margin-top: 64px; }
+
+
+/* ===== Experts heading in the brand label style: yellow box with a blue corner square ===== */
+#experts .corp-head { max-width: none; margin-bottom: 40px; }
+#experts .corp-head h2 { position: relative; display: inline-block; margin: 0 0 0 12px; padding: 12px 22px 13px; background: var(--butter); color: #161616; }
+#experts .corp-head h2::after { content: ""; position: absolute; left: -12px; bottom: -12px; width: 18px; height: 18px; background: var(--cobalt); }
+@media (max-width: 560px) { #experts .corp-head h2 { margin-left: 9px; padding: 10px 16px 11px; } #experts .corp-head h2::after { left: -9px; bottom: -9px; width: 14px; height: 14px; } }
