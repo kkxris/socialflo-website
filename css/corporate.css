@@ -358,3 +358,268 @@ div.ws-learn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7
 .hero-slides .s3 { animation-delay: 11s; }
 .hero-slides .s4 { animation-delay: 16.5s; }
 .hero-slides .s5 { animation-delay: 22s; }
+
+
+/* ===== Testimonials, refined layout: one featured quote + two balanced columns ===== */
+#proof .corp-head { margin-bottom: 40px; }
+.fb-cols { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.fb-stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.fb-stack .fb-card { flex: 1 1 auto; }
+.fb-cols .fb-card { grid-column: auto; padding: 32px 30px 28px; gap: 0; justify-content: flex-start; background: #ffffff; border: 1px solid rgba(18, 93, 214, 0.14); }
+.fb-cols .fb-card::before { display: none; }
+.fb-mark { display: block; position: relative; width: 26px; height: 18px; margin-bottom: 22px; flex: none; }
+.fb-mark::before { content: ""; position: absolute; left: 6px; top: 0; width: 6px; height: 6px; background: var(--cobalt);
+  box-shadow: -6px 6px 0 var(--cobalt), 0 6px 0 var(--cobalt), -6px 12px 0 var(--cobalt), 0 12px 0 var(--cobalt),
+              14px 0 0 var(--cobalt), 8px 6px 0 var(--cobalt), 14px 6px 0 var(--cobalt), 8px 12px 0 var(--cobalt), 14px 12px 0 var(--cobalt); }
+.fb-cols .fb-card blockquote { font-size: 18px; line-height: 1.5; letter-spacing: -0.005em; color: #16202c; margin: 0 0 28px; }
+.fb-cols .fb-card figcaption { margin-top: auto; padding-top: 18px; border-top: 1px solid #e3e9f2; display: flex; align-items: center; gap: 12px; }
+.fb-ini { flex: none; width: 38px; height: 38px; display: grid; place-items: center; background: var(--sky); color: var(--cobalt); font-family: var(--sans, Inter, sans-serif); font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+.fb-who { min-width: 0; font-size: 13px; line-height: 1.45; color: #5a6676; }
+.fb-who strong { display: block; font-size: 15px; font-weight: 600; color: #111111; margin-bottom: 1px; }
+.fb-cols .fb-card.feature { background: var(--cobalt); border-color: var(--cobalt); padding: 40px 38px 34px; }
+.fb-card.feature .fb-mark::before { background: var(--butter);
+  box-shadow: -6px 6px 0 var(--butter), 0 6px 0 var(--butter), -6px 12px 0 var(--butter), 0 12px 0 var(--butter),
+              14px 0 0 var(--butter), 8px 6px 0 var(--butter), 14px 6px 0 var(--butter), 8px 12px 0 var(--butter), 14px 12px 0 var(--butter); }
+.fb-cols .fb-card.feature blockquote { font-size: 28px; line-height: 1.34; color: #ffffff; }
+.fb-cols .fb-card.feature figcaption { border-top-color: rgba(255, 255, 255, 0.28); }
+.fb-card.feature .fb-ini { background: var(--butter); color: #111111; }
+.fb-card.feature .fb-who { color: rgba(255, 255, 255, 0.82); }
+.fb-card.feature .fb-who strong { color: #ffffff; }
+@media (max-width: 1000px) {
+  .fb-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fb-cols .fb-card.feature { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .fb-cols { grid-template-columns: minmax(0, 1fr); }
+  .fb-cols .fb-card.feature { padding: 30px 24px 26px; }
+  .fb-cols .fb-card.feature blockquote { font-size: 21px; }
+  .fb-cols .fb-card { padding: 26px 24px 24px; }
+}
+
+
+/* ===== Workshop cards: branded pixel covers instead of photos (one colour + one brand icon + the tool per workshop) ===== */
+.ws-img.ws-cover { position: relative; display: grid; place-items: center; background: var(--cv-bg); color: var(--cv-ink); overflow: hidden; }
+.ws-cover .px-icon { font-size: clamp(84px, 9.5vw, 132px); transition: transform 0.5s ease; }
+.ws-card:hover .ws-cover .px-icon { transform: translateY(-6px); }
+.ws-cover::before, .ws-cover::after { content: ""; position: absolute; width: 14px; height: 14px; background: currentColor; }
+.ws-cover::before { right: 0; bottom: 0; opacity: 0.9; box-shadow: -14px 0 0 0 color-mix(in srgb, currentColor 45%, transparent), 0 -14px 0 0 color-mix(in srgb, currentColor 45%, transparent), -28px 0 0 0 color-mix(in srgb, currentColor 18%, transparent), 0 -28px 0 0 color-mix(in srgb, currentColor 18%, transparent), -14px -14px 0 0 color-mix(in srgb, currentColor 18%, transparent); }
+.ws-cover::after { right: 56px; bottom: 28px; opacity: 0.16; box-shadow: 28px -42px 0 0 currentColor, -28px 14px 0 0 currentColor; }
+.ws-tools { position: absolute; left: 14px; top: 14px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 28px); }
+.ws-tool { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px 7px 9px; background: #ffffff; color: #111111; font-size: 12.5px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; }
+.ws-tool .tool-ic { width: 14px; height: 14px; }
+.ws-plus { position: relative; width: 12px; height: 12px; flex: none; }
+.ws-plus::before, .ws-plus::after { content: ""; position: absolute; background: var(--cobalt); }
+.ws-plus::before { left: 4px; top: 0; width: 4px; height: 12px; }
+.ws-plus::after { left: 0; top: 4px; width: 12px; height: 4px; }
+.c-cobalt { --cv-bg: var(--cobalt); --cv-ink: var(--butter); }
+.c-butter { --cv-bg: var(--butter); --cv-ink: #111111; }
+.c-sky    { --cv-bg: var(--sky); --cv-ink: var(--cobalt); }
+.c-ink    { --cv-bg: #111111; --cv-ink: var(--sky); }
+.c-peri   { --cv-bg: var(--prewinkle); --cv-ink: #ffffff; }
+.c-paper  { --cv-bg: #f8fbff; --cv-ink: var(--cobalt); box-shadow: inset 0 0 0 1px rgba(18, 93, 214, 0.28); }
+.c-butter .ws-tool, .c-sky .ws-tool, .c-paper .ws-tool { box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.1); }
+@media (prefers-reduced-motion: reduce) { .ws-cover .px-icon { transition: none; } .ws-card:hover .ws-cover .px-icon { transform: none; } }
+@media (max-width: 560px) { .ws-cover .px-icon { font-size: 104px; } }
+
+
+/* ===== Workshop cards: photos again, with the tool tag on top and a pixel corner in the card's brand colour ===== */
+.ws-img.ws-photo { position: relative; }
+.ws-photo .ws-tools { z-index: 2; }
+.ws-photo .ws-tool { box-shadow: 0 1px 0 rgba(17, 17, 17, 0.08); }
+.ws-px { position: absolute; right: 0; bottom: 0; z-index: 2; width: 16px; height: 16px; background: var(--px);
+  box-shadow: -16px 0 0 var(--px), -32px 0 0 var(--px), 0 -16px 0 var(--px), 0 -32px 0 var(--px), -16px -16px 0 var(--px),
+              -48px 0 0 var(--px2), 0 -48px 0 var(--px2), -32px -16px 0 var(--px2), -16px -32px 0 var(--px2),
+              -80px 0 0 var(--px2), 0 -80px 0 var(--px2), -48px -32px 0 var(--px); }
+.ws-photo.c-cobalt { --px: var(--cobalt); --px2: var(--sky); }
+.ws-photo.c-butter { --px: var(--butter); --px2: var(--cobalt); }
+.ws-photo.c-sky    { --px: var(--sky); --px2: var(--cobalt); }
+.ws-photo.c-ink    { --px: #111111; --px2: var(--butter); }
+.ws-photo.c-peri   { --px: var(--prewinkle); --px2: var(--butter); }
+.ws-photo.c-paper  { --px: #f8fbff; --px2: var(--cobalt); box-shadow: none; }
+
+
+/* ===== Workshop cards: niche badge (brand pixel icon + area) bottom left, in the card's colour ===== */
+.ws-niche { position: absolute; left: 0; bottom: 0; z-index: 2; display: inline-flex; align-items: center; gap: 10px; padding: 11px 16px 11px 13px; background: var(--px); color: var(--pt, #ffffff); font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; }
+.ws-niche .px-icon { font-size: 20px; flex: none; }
+.ws-photo.c-butter, .ws-photo.c-sky { --pt: #111111; }
+.ws-photo.c-paper { --pt: var(--cobalt); }
+
+
+/* ===== Niche badge moves to the bottom right corner, 20% smaller; pixel corner removed ===== */
+.ws-niche { left: auto; right: 0; gap: 8px; padding: 9px 13px 9px 10px; font-size: 11.2px; }
+.ws-niche .px-icon { font-size: 16px; }
+
+
+/* ===== Workshop cards: flat brand icon tiles (cobalt, espresso, sky, cornflower only) ===== */
+.ws-img.ws-tile { position: relative; display: grid; place-items: center; background: var(--tl-bg); color: var(--tl-ink); overflow: hidden; }
+.ws-tile .px-icon { font-size: clamp(60px, 6.4vw, 82px); transition: transform 0.45s ease; }
+.ws-card:hover .ws-tile .px-icon { transform: translateY(-4px); }
+.ws-tile .ws-tool { box-shadow: none; }
+.ws-area { position: absolute; right: 16px; bottom: 14px; font-size: 13px; font-weight: 600; line-height: 1; letter-spacing: 0.01em; color: var(--tl-ink); }
+.tl-1 { --tl-bg: var(--cobalt); --tl-ink: var(--sky); }
+.tl-2 { --tl-bg: var(--espresso); --tl-ink: #f8fbff; }
+.tl-3 { --tl-bg: var(--sky); --tl-ink: var(--espresso); }
+.tl-4 { --tl-bg: var(--espresso); --tl-ink: var(--cornflower); }
+.tl-5 { --tl-bg: var(--cornflower); --tl-ink: var(--sky); }
+.tl-6 { --tl-bg: var(--cobalt); --tl-ink: #f8fbff; }
+@media (prefers-reduced-motion: reduce) { .ws-tile .px-icon { transition: none; } .ws-card:hover .ws-tile .px-icon { transform: none; } }
+@media (max-width: 560px) { .ws-tile .px-icon { font-size: 76px; } }
+
+
+/* ===== Workshop cards: tools covered, as rounded bubbles under the description ===== */
+.ws-uses { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.ws-uses li { margin: 0; padding: 6px 12px; border: 1px solid rgba(18, 93, 214, 0.32); border-radius: 999px; background: #ffffff; color: #0f4bb0; font-size: 12.5px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.ws-uses li { border-radius: 999px !important; padding: 6px 13px; }
+
+
+/* ===== Workshop tiles: pixel icons that picture each area ===== */
+.ic-megaphone { --ic: url('../assets/px/megaphone.svg'); }
+.ic-funnel { --ic: url('../assets/px/funnel.svg'); }
+.ic-frame { --ic: url('../assets/px/frame.svg'); }
+.ic-robot { --ic: url('../assets/px/robot.svg'); }
+.ic-sliders { --ic: url('../assets/px/sliders.svg'); }
+.ws-tile .px-icon { font-size: clamp(66px, 7vw, 90px); }
+
+.ic-bubble { --ic: url('../assets/px/bubble.svg'); }
+.ic-bars { --ic: url('../assets/px/bars.svg'); }
+
+
+/* ===== Hero slideshow: photos 4, 5, 8, 12, 11 at full source resolution ===== */
+.corp-top-art.hero-slides { background: #111 url('../assets/photos/hero-01.jpg') 50% 40% / cover no-repeat; }
+.hero-slides .s1 { background-image: url('../assets/photos/hero-01.jpg'); background-size: cover; background-position: 50% 40%; }
+.hero-slides .s2 { background-image: url('../assets/photos/hero-02.jpg'); background-size: cover; background-position: 62% 50%; }
+.hero-slides .s3 { background-image: url('../assets/photos/hero-03.jpg'); background-size: cover; background-position: 50% 78%; }
+.hero-slides .s4 { background-image: url('../assets/photos/hero-04.jpg'); background-size: cover; background-position: 50% 70%; }
+.hero-slides .s5 { background-image: url('../assets/photos/hero-05.jpg'); background-size: cover; background-position: 50% 88%; }
+
+
+/* ===== Hero slideshow: eight photos, 5.5s each (44s cycle) ===== */
+.hero-slides .s6 { background-image: url('../assets/photos/hero-06.jpg'); background-size: cover; background-position: 50% 52%; }
+.hero-slides .s7 { background-image: url('../assets/photos/hero-07.jpg'); background-size: cover; background-position: 55% 55%; }
+.hero-slides .s8 { background-image: url('../assets/photos/hero-08.jpg'); background-size: cover; background-position: 40% 45%; }
+.hero-slides .slide { animation-name: heroFade8; animation-duration: 44s; }
+.hero-slides .s1 { animation-delay: 0s; } .hero-slides .s2 { animation-delay: 5.5s; } .hero-slides .s3 { animation-delay: 11s; } .hero-slides .s4 { animation-delay: 16.5s; }
+.hero-slides .s5 { animation-delay: 22s; } .hero-slides .s6 { animation-delay: 27.5s; } .hero-slides .s7 { animation-delay: 33s; } .hero-slides .s8 { animation-delay: 38.5s; }
+@keyframes heroFade8 { 0% { opacity: 0; transform: scale(1); } 2.5% { opacity: 1; } 12.5% { opacity: 1; } 15% { opacity: 0; transform: scale(1.06); } 100% { opacity: 0; transform: scale(1.06); } }
+.hero-slides .s6 { background-position: 50% 58%; }
+
+
+/* ===== Hero slideshow: six photos (slides 3 and 5 removed), 5.5s each (33s cycle) ===== */
+.hero-slides .slide { animation-name: heroFade6; animation-duration: 33s; }
+.hero-slides .s1 { animation-delay: 0s; } .hero-slides .s2 { animation-delay: 5.5s; } .hero-slides .s4 { animation-delay: 11s; }
+.hero-slides .s6 { animation-delay: 16.5s; } .hero-slides .s7 { animation-delay: 22s; } .hero-slides .s8 { animation-delay: 27.5s; }
+@keyframes heroFade6 { 0% { opacity: 0; transform: scale(1); } 3.33% { opacity: 1; } 16.67% { opacity: 1; } 20% { opacity: 0; transform: scale(1.06); } 100% { opacity: 0; transform: scale(1.06); } }
+
+
+/* ===== Workshop tiles: tools as official logo + wordmark, top right; area labels and bubbles removed ===== */
+.ws-tile .ws-tools { left: auto; right: 14px; top: 14px; justify-content: flex-end; gap: 6px; max-width: calc(100% - 28px); }
+.ws-logo { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 10px; background: #ffffff; color: #111111; font-size: 12.5px; font-weight: 600; line-height: 1; white-space: nowrap; }
+.ws-logo img { display: block; width: auto; max-width: none; flex: none; }
+.ws-logo .lg-mark { height: 15px; }
+.ws-logo .lg-text { height: 13px; }
+.ws-logo .lg-suffix { font-weight: 600; font-size: 12.5px; margin-left: -2px; }
+.ws-logo-plain { letter-spacing: 0.01em; }
+.ws-logo .lg-text[src*="claudecode-text"] { height: 19px; }
+
+
+/* ===== Tool logos back at the top left; uploaded official lockups for six tools ===== */
+.ws-tile .ws-tools { left: 14px; right: auto; justify-content: flex-start; }
+.ws-logo .lg-full { height: 15px; }
+.ws-logo .lg-clay { height: 19px; }
+.ws-logo .lg-smartlead { height: 15px; }
+.ws-logo .lg-github { height: 16px; }
+.ws-logo .lg-vercel { height: 12px; }
+.ws-logo .lg-microsoft365 { height: 14px; }
+.ws-logo .lg-copilot { height: 17px; }
+.ws-logo .lg-smartlead { height: 17px; }
+.ws-logo .lg-gpt { height: 15px; }
+
+/* ===== Tool tags 20% smaller ===== */
+.ws-tile .ws-tools { gap: 5px; left: 12px; top: 12px; max-width: calc(100% - 24px); }
+.ws-logo { height: 24px; padding: 0 8px; gap: 5.5px; font-size: 10px; }
+.ws-logo .lg-mark { height: 12px; }
+.ws-logo .lg-text { height: 10.4px; }
+.ws-logo .lg-text[src*="claudecode-text"] { height: 15.2px; }
+.ws-logo .lg-full { height: 12px; }
+.ws-logo .lg-clay { height: 15.2px; }
+.ws-logo .lg-smartlead { height: 13.6px; }
+.ws-logo .lg-github { height: 12.8px; }
+.ws-logo .lg-vercel { height: 9.6px; }
+.ws-logo .lg-microsoft365 { height: 11.2px; }
+.ws-logo .lg-copilot { height: 13.6px; }
+.ws-logo .lg-gpt { height: 12px; }
+.ws-logo .ws-plus { transform: scale(0.8); margin: 0 -1px; }
+
+
+/* ===== Practical details: SocialFlo brand pixel icons instead of the plain dots ===== */
+#facts .facts .k::before { display: none; }
+#facts .facts .k { gap: 10px; }
+#facts .facts .k .px-icon { font-size: 18px; color: var(--cobalt); flex: none; }
+
+
+/* ===== Experts who have led our workshops ===== */
+#experts { background: #f8fbff; }
+.ex-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--text); }
+.ex-card { display: flex; align-items: flex-start; gap: 16px; padding: 22px 0; border-bottom: 1px solid #dce3ef; min-width: 0; }
+.ex-ini { flex: none; width: 44px; height: 44px; display: grid; place-items: center; background: var(--cobalt); color: #ffffff; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; }
+.ex-body { min-width: 0; }
+.ex-card h3 { margin: 0 0 4px; font-family: var(--serif); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--text); }
+.ex-role { margin: 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+.ex-led { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.4; color: var(--cobalt); }
+@media (max-width: 900px) { .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ex-grid { grid-template-columns: 1fr; } }
+
+.ic-euro { --ic: url('../assets/px/euro.svg'); }
+.ic-abc { --ic: url('../assets/px/abc.svg'); }
+#facts .facts .k .px-icon.ic-abc { font-size: 26px; margin: -4px 0; }
+
+
+/* ===== Experts as an endless marquee ===== */
+#experts .corp-head { margin-bottom: 28px; }
+.ex-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ex-track { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; width: max-content; animation: exSlide 70s linear infinite; }
+.ex-marquee:hover .ex-track { animation-play-state: paused; }
+.ex-track .ex-card { flex: none; width: 330px; margin-right: 16px; padding: 20px; gap: 16px; align-items: flex-start; background: #ffffff; border: 1px solid rgba(18, 93, 214, 0.16); border-bottom: 1px solid rgba(18, 93, 214, 0.16); }
+.ex-track .ex-ini, .ex-track .ex-photo { flex: none; width: 72px; height: 72px; }
+.ex-track .ex-ini { font-size: 20px; }
+.ex-photo { display: block; object-fit: cover; max-width: none; }
+@keyframes exSlide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (max-width: 560px) { .ex-track .ex-card { width: 290px; padding: 16px; } .ex-track .ex-ini, .ex-track .ex-photo { width: 56px; height: 56px; } .ex-track { animation-duration: 56s; } }
+@media (prefers-reduced-motion: reduce) {
+  .ex-marquee { -webkit-mask-image: none; mask-image: none; overflow-x: auto; padding: 0 var(--gutter); }
+  .ex-track { animation: none; }
+  .ex-track .ex-card[aria-hidden="true"] { display: none; }
+}
+
+.ex-track .ex-photo { width: 84px; height: 84px; object-position: 50% 30%; background: #dce3ef; }
+.ex-track .ex-card { width: 340px; align-items: center; }
+@media (max-width: 560px) { .ex-track .ex-photo { width: 64px; height: 64px; } .ex-track .ex-card { width: 300px; } }
+
+
+/* ===== Experts: no yellow label; butter pixel edging on both sides of the section, pixel details on the cards ===== */
+#experts { position: relative; }
+#experts::before, #experts::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background:
+  linear-gradient(90deg, var(--butter) 0 100%) 0 0 / 100% 4px no-repeat,
+  repeating-linear-gradient(90deg, var(--butter) 0 8px, transparent 8px 24px) 0 4px / 100% 4px no-repeat; }
+#experts::before { top: 0; }
+#experts::after { bottom: 0; transform: scaleY(-1); }
+.ex-track .ex-card { position: relative; }
+.ex-track .ex-card::before { content: ""; position: absolute; right: -1px; top: -1px; width: 8px; height: 8px; background: var(--butter); box-shadow: -8px 0 0 var(--cobalt), 0 8px 0 rgba(18, 93, 214, 0.28); }
+.ex-track .ex-card::after { content: ""; position: absolute; left: -1px; bottom: -1px; width: 8px; height: 8px; background: var(--cobalt); box-shadow: 8px 0 0 var(--butter); }
+.ex-track .ex-photo { outline: 2px solid var(--butter); outline-offset: 3px; }
+
+/* ===== Experts: calmer. Plain divider lines, blue-only card pixels, no photo outline ===== */
+#experts::before, #experts::after { height: 3px; background: var(--butter); transform: none; }
+.ex-track .ex-photo { outline: none; }
+.ex-track .ex-card::before { background: var(--cobalt); box-shadow: -8px 0 0 var(--cornflower), 0 8px 0 var(--sky); }
+.ex-track .ex-card::after { background: var(--cobalt); box-shadow: 8px 0 0 var(--sky); }
+
+/* ===== Experts: blue cards with a hard darker edge on the right and bottom, light text ===== */
+.ex-marquee { padding: 2px 0 10px; }
+.ex-track .ex-card { background: var(--cobalt); border: 0; box-shadow: 6px 6px 0 #0b3f99; margin-right: 22px; }
+.ex-track .ex-card h3 { color: #ffffff; }
+.ex-track .ex-role { color: rgba(255, 255, 255, 0.9); }
+.ex-track .ex-led { color: #d6efff; }
+.ex-track .ex-card::before { right: 0; top: 0; background: var(--sky); box-shadow: -8px 0 0 var(--cornflower), 0 8px 0 var(--cornflower); }
+.ex-track .ex-card::after { left: 0; bottom: 0; background: var(--sky); box-shadow: 8px 0 0 var(--cornflower); }
+.ex-track .ex-led { font-weight: 700; font-size: 13.5px; color: #ffffff; }
