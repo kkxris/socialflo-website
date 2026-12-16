@@ -169,3 +169,24 @@ document.querySelectorAll('.feature-list').forEach((list) => {
     new IntersectionObserver(function (e) { e[0].isIntersecting ? start() : stop(); }).observe(band);
   } else { start(); }
 })();
+
+// ---------- Experts: each row rises into place as it scrolls into view ----------
+(function () {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cards = document.querySelectorAll('#experts .ex-card');
+  if (!cards.length || reduce || !('IntersectionObserver' in window)) return;
+  const cols = () => Math.max(1, getComputedStyle(document.querySelector('#experts .ex-grid')).gridTemplateColumns.split(' ').length);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting && e.boundingClientRect.bottom > 0) return;
+      io.unobserve(e.target);
+      e.target.classList.add('ex-in');
+    });
+  }, { threshold: 0.25, rootMargin: '0px 0px -8% 0px' });
+  const n = cols();
+  cards.forEach((el, i) => {
+    el.classList.add('ex-rv');
+    el.style.setProperty('--d', (i % n) * 110 + 'ms');
+    io.observe(el);
+  });
+})();
