@@ -623,3 +623,68 @@ div.ws-learn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7
 .ex-track .ex-card::before { right: 0; top: 0; background: var(--sky); box-shadow: -8px 0 0 var(--cornflower), 0 8px 0 var(--cornflower); }
 .ex-track .ex-card::after { left: 0; bottom: 0; background: var(--sky); box-shadow: 8px 0 0 var(--cornflower); }
 .ex-track .ex-led { font-weight: 700; font-size: 13.5px; color: #ffffff; }
+
+
+/* ===== Experts: static and minimal. No marquee, no shadow, no pixel clusters, no divider lines ===== */
+#experts::before, #experts::after { display: none; }
+#experts { background: #ffffff; }
+#experts .ex-grid { border-top: 1px solid #dce3ef; gap: 0 32px; }
+#experts .ex-card { align-items: center; gap: 16px; padding: 20px 0; border-bottom: 1px solid #dce3ef; }
+#experts .ex-card::before, #experts .ex-card::after { display: none; }
+#experts .ex-photo { flex: none; width: 64px; height: 64px; object-position: 50% 30%; background: #edf2fa; }
+#experts .ex-card h3 { font-size: 19px; }
+#experts .ex-led { font-weight: 600; font-size: 12.5px; color: var(--cobalt); }
+
+
+/* ===== Experts: rows rise in on scroll ===== */
+#experts .ex-card.ex-rv { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease var(--d, 0ms), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
+#experts .ex-card.ex-rv.ex-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { #experts .ex-card.ex-rv { opacity: 1; transform: none; transition: none; } }
+
+
+/* ===== Experts: text top-aligned with the photo, pixel check before the workshop line ===== */
+#experts .ex-card { align-items: flex-start; gap: 18px; padding: 22px 0; }
+#experts .ex-photo { width: 76px; height: 76px; }
+#experts .ex-body { padding-top: 1px; }
+#experts .ex-card h3 { margin: 0 0 3px; line-height: 1.15; }
+#experts .ex-role { font-size: 13.5px; line-height: 1.4; }
+#experts .ex-led { margin-top: 7px; display: flex; align-items: flex-start; gap: 7px; line-height: 1.35; }
+#experts .ex-led::before { content: ""; flex: none; width: 11px; height: 11px; margin-top: 3px; background: currentColor; -webkit-mask: url('../assets/ic-test.png') center / contain no-repeat; mask: url('../assets/ic-test.png') center / contain no-repeat; }
+#experts .ex-photo { width: 88px; height: 88px; }
+@media (max-width: 560px) { #experts .ex-photo { width: 96px; height: 96px; } #experts .ex-card { gap: 16px; } }
+#experts .ex-card { align-items: stretch; }
+#experts .ex-photo { height: auto; min-height: 88px; align-self: stretch; }
+@media (max-width: 560px) { #experts .ex-photo { height: auto; min-height: 96px; } }
+
+
+/* ===== Experts: faint pixel-icon pattern behind, round photos ===== */
+#experts { background: #f8fbff url('../assets/px/pattern-experts.png') 0 0 / 420px 420px repeat; }
+#experts .ex-card { align-items: flex-start; }
+#experts .ex-card .ex-photo { width: 88px; height: 88px; min-height: 0; align-self: flex-start; border-radius: 50% !important; }
+@media (max-width: 560px) { #experts .ex-card .ex-photo { width: 84px; height: 84px; min-height: 0; } }
+
+
+/* ===== Experts: brand butter-yellow background ===== */
+#experts { background-color: var(--butter); }
+#experts .ex-grid { border-top-color: rgba(38, 31, 25, 0.22); }
+#experts .ex-card { border-bottom-color: rgba(38, 31, 25, 0.22); }
+#experts .ex-role { color: #4a4636; }
+#experts .ex-led { color: #0f4bb0; }
+#experts .ex-card .ex-photo { background: #fffbd6; }
+
+
+/* ===== Experts: yellow band behind the heading only; rest of the section off-white as before ===== */
+#experts { background-color: #f8fbff; }
+#experts .corp-head h2 { margin: 0; }
+#experts .ex-grid { border-top-color: #dce3ef; }
+#experts .ex-card { border-bottom-color: #dce3ef; }
+#experts .ex-role { color: var(--muted); }
+#experts .ex-led { color: var(--cobalt); }
+#experts .ex-card .ex-photo { background: #edf2fa; }
+
+
+/* ===== Experts heading in the brand label style: yellow box with a blue corner square ===== */
+#experts .corp-head { max-width: none; margin-bottom: 40px; }
+#experts .corp-head h2 { position: relative; display: inline-block; margin: 0 0 0 12px; padding: 12px 22px 13px; background: var(--butter); color: #161616; }
+#experts .corp-head h2::after { content: ""; position: absolute; left: -12px; bottom: -12px; width: 18px; height: 18px; background: var(--cobalt); }
+@media (max-width: 560px) { #experts .corp-head h2 { margin-left: 9px; padding: 10px 16px 11px; } #experts .corp-head h2::after { left: -9px; bottom: -9px; width: 14px; height: 14px; } }
