@@ -732,3 +732,6 @@ footer .footer-col p, footer .footer-col h5, footer .footer-bottom span { color:
 #corp-hero .corp-top-art.hero-slides { background-color: #161616; }
 footer .footer-col p { color: rgba(248, 251, 255, 0.6) !important; }
 @media (max-width: 900px) { #facts .facts li, #facts .facts li + li { border-bottom-color: rgba(22, 22, 22, 0.14); } }
+
+/* Experts background: back to the scattered brand-icon pattern */
+#experts { background: #f8fbff url('../assets/px/pattern-experts.png') 0 0 / 420px 420px repeat; }
