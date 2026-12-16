@@ -655,3 +655,10 @@ div.ws-learn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7
 #experts .ex-card { align-items: stretch; }
 #experts .ex-photo { height: auto; min-height: 88px; align-self: stretch; }
 @media (max-width: 560px) { #experts .ex-photo { height: auto; min-height: 96px; } }
+
+
+/* ===== Experts: faint pixel-icon pattern behind, round photos ===== */
+#experts { background: #f8fbff url('../assets/px/pattern-experts.png') 0 0 / 420px 420px repeat; }
+#experts .ex-card { align-items: flex-start; }
+#experts .ex-card .ex-photo { width: 88px; height: 88px; min-height: 0; align-self: flex-start; border-radius: 50% !important; }
+@media (max-width: 560px) { #experts .ex-card .ex-photo { width: 84px; height: 84px; min-height: 0; } }
