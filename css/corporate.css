@@ -640,3 +640,18 @@ div.ws-learn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7
 #experts .ex-card.ex-rv { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease var(--d, 0ms), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms); }
 #experts .ex-card.ex-rv.ex-in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { #experts .ex-card.ex-rv { opacity: 1; transform: none; transition: none; } }
+
+
+/* ===== Experts: text top-aligned with the photo, pixel check before the workshop line ===== */
+#experts .ex-card { align-items: flex-start; gap: 18px; padding: 22px 0; }
+#experts .ex-photo { width: 76px; height: 76px; }
+#experts .ex-body { padding-top: 1px; }
+#experts .ex-card h3 { margin: 0 0 3px; line-height: 1.15; }
+#experts .ex-role { font-size: 13.5px; line-height: 1.4; }
+#experts .ex-led { margin-top: 7px; display: flex; align-items: flex-start; gap: 7px; line-height: 1.35; }
+#experts .ex-led::before { content: ""; flex: none; width: 11px; height: 11px; margin-top: 3px; background: currentColor; -webkit-mask: url('../assets/ic-test.png') center / contain no-repeat; mask: url('../assets/ic-test.png') center / contain no-repeat; }
+#experts .ex-photo { width: 88px; height: 88px; }
+@media (max-width: 560px) { #experts .ex-photo { width: 96px; height: 96px; } #experts .ex-card { gap: 16px; } }
+#experts .ex-card { align-items: stretch; }
+#experts .ex-photo { height: auto; min-height: 88px; align-self: stretch; }
+@media (max-width: 560px) { #experts .ex-photo { height: auto; min-height: 96px; } }
