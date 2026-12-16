@@ -671,3 +671,15 @@ div.ws-learn ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7
 #experts .ex-role { color: #4a4636; }
 #experts .ex-led { color: #0f4bb0; }
 #experts .ex-card .ex-photo { background: #fffbd6; }
+
+
+/* ===== Experts: yellow band behind the heading only; rest of the section off-white as before ===== */
+#experts { background-color: #f8fbff; padding-top: 0; }
+#experts .corp-head { max-width: none; margin: 0 0 36px; padding: 34px 0 32px; background: var(--butter); box-shadow: 0 0 0 100vmax var(--butter); clip-path: inset(0 -100vmax); }
+#experts .corp-head h2 { margin: 0; }
+#experts .ex-grid { border-top-color: #dce3ef; }
+#experts .ex-card { border-bottom-color: #dce3ef; }
+#experts .ex-role { color: var(--muted); }
+#experts .ex-led { color: var(--cobalt); }
+#experts .ex-card .ex-photo { background: #edf2fa; }
+#experts { scroll-margin-top: 64px; }
