@@ -760,9 +760,10 @@ footer .footer-col h5, footer .footer-bottom span, footer p, footer h5, footer .
 @media (max-width: 900px) { #facts .facts li, #facts .facts li + li { border-bottom-color: #a9defe; } }
 
 
-/* ===== Experts background: brand Pattern 1 from the Figma file ("Pattern 1" frame), faint =====
-   Tile: 3 repeats of the pattern, 702px source at 2x, shown at 351px so one repeat is 117px as in Figma.
+/* ===== Experts background: brand Pattern 2 from the Figma file ("Pattern 2" frame), faint =====
+   Tile: 3 horizontal repeats x the full frame height, 942x2162px source at 2x, shown at 471x1081px
+   so one repeat is 157px wide and the composition is 1081px tall, as in Figma.
    Colour stays Charcoal Black as designed; only the opacity is lowered. */
 #experts { --pattern-opacity: 0.06; background: #f8fbff; isolation: isolate; }
 #experts::before { content: ""; display: block; position: absolute; inset: 0; height: auto; transform: none; z-index: -1; pointer-events: none;
-  background: url('../assets/px/pattern-1.png') 0 0 / 351px 351px repeat; opacity: var(--pattern-opacity); }
+  background: url('../assets/px/pattern-2.png') 0 0 / 471px 1081px repeat; opacity: var(--pattern-opacity); }
