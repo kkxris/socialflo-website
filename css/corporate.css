@@ -862,3 +862,13 @@ main#main > section#organiser { border-bottom: 1px solid #a9defe; }
 #organiser a.org-logo:hover { transform: scale(1.05); }
 #organiser a.org-logo:focus-visible { outline: 2px solid #125dd6; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { #organiser a.org-logo { transition: none; } #organiser a.org-logo:hover { transform: none; } }
+
+/* Navbar: "Corporate Workshops" is the current page here, so it keeps the active underline */
+.nav-links a[aria-current="page"] { border-bottom-color: var(--cobalt); color: var(--cobalt); }
+#mobile-menu a[aria-current="page"] { color: var(--cobalt); }
+/* Navbar: same as the main site, links stay on one line and the menu button takes over at 940px */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 940px) {
+  .nav-links, .nav-cta.desktop-only { display: none; }
+  .hamburger { display: flex; }
+}

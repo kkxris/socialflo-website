@@ -1530,3 +1530,11 @@
   }
   .product-card .card-reveal .more { color: #fff; font-weight: 600; font-size: 14px; }
 
+
+/* Navbar: with Home and Corporate Workshops added, keep each link on one line and
+   switch to the menu button a little earlier so the links never crowd the Book a Call button */
+.nav-links a { white-space: nowrap; }
+@media (max-width: 940px) {
+  .nav-links, .nav-cta.desktop-only { display: none; }
+  .hamburger { display: flex; }
+}
