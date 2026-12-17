@@ -787,3 +787,12 @@ footer .footer-col h5, footer .footer-bottom span, footer p, footer h5, footer .
   #experts .ex-grid > .ex-card:last-child { border-bottom: 0; }
 }
 #experts .nowrap { white-space: nowrap; }
+
+/* ===== Type: Season Mix only on the big headers (h1, h2); Segoe UI on everything else =====
+   No font files are shipped: Season Mix needs a Displaay web licence and Segoe UI is a Microsoft
+   system font. Both load from the visitor's computer when installed; otherwise the fallbacks show
+   (Source Serif 4 for headers, Inter for the rest). Local names cover the trial and full versions. */
+@font-face { font-family: 'Season Mix'; src: local('Season Mix-TRIAL Regular'), local('SeasonMix-Regular-TRIAL'), local('Season Mix Regular'), local('SeasonMix-Regular'), local('Season Mix'); font-weight: 400; font-display: swap; }
+:root { --display: 'Season Mix', 'Season Mix-TRIAL', 'Source Serif 4', Georgia, 'Times New Roman', serif; --serif: var(--sans); }
+h1, h2, #corp-hero h1, section h2, #experts .corp-head h2 { font-family: var(--display); }
+button, input, select, textarea { font-family: var(--sans); }
