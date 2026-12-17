@@ -807,3 +807,27 @@ button, input, select, textarea { font-family: var(--sans); }
 #experts::before { inset: 0 0 0 calc(914.5 / 1921 * 100%); background: url('../assets/px/pattern-2.png') 0 0 / auto 100% repeat-x; }
 /* phones: the section is much taller than wide, so keep the pattern at Figma scale (157px repeat) and repeat it down */
 @media (max-width: 560px) { #experts::before { background-size: 471px 1081px; background-repeat: repeat; } }
+
+/* ===== Experts: "Wide cards · Deep Espresso pattern" from the design canvas =====
+   Pattern 1 (Figma "Pattern 1" frame, 117px repeat, tile shown at 351px) recoloured to Deep Espresso #261f19,
+   full strength, starting 914.5/1921 (47.6%) across as in the Figma frame and running to the right edge.
+   Nine individual Cloud White boxes with a Sky Blue line, three across, 1200px block starting 96px from the left
+   at 1440px wide (kept centred on wider screens). The pattern shows in the 24px gaps between the boxes. */
+#experts { --pattern-opacity: 1; }
+#experts::before { inset: 0 0 0 calc(914.5 / 1921 * 100%); background: url('../assets/px/pattern-1-espresso.png') 0 0 / 351px 351px repeat; }
+#experts .wrap { max-width: none; --ex-pad: clamp(24px, 6.667vw, 96px); padding-left: max(var(--ex-pad), calc((100% - 1440px) / 2 + 96px)); padding-right: var(--ex-pad); }
+#experts .ex-grid { max-width: 1200px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; background: none; border: 0; padding: 0; }
+#experts .ex-grid > .ex-card { display: flex; align-items: center; gap: 20px; padding: 24px; background: #f8fbff; border: 0; box-shadow: inset 0 0 0 1px #a9defe; }
+#experts .ex-card .ex-photo { width: 88px; height: 88px; min-height: 0; align-self: center; object-position: 50% 30%; }
+#experts .ex-body { flex: 1; min-width: 0; padding-top: 0; }
+#experts .ex-card h3 { margin: 0; font-weight: 500; font-size: 20px; line-height: 1.2; color: #161616; }
+#experts .ex-role { margin: 4px 0 0; font-size: 13.5px; line-height: 1.4; color: #261f19; }
+#experts .ex-led { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #a9defe; display: flex; align-items: flex-start; gap: 8px; font-weight: 600; font-size: 13px; line-height: 1.35; color: #125dd6; }
+#experts .ex-led::before { width: 8px; height: 8px; margin-top: 0.42em; background: currentColor; -webkit-mask: none; mask: none; }
+@media (max-width: 1180px) { #experts .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  #experts .ex-grid { grid-template-columns: 1fr; gap: 16px; }
+  #experts .ex-grid > .ex-card { padding: 20px; gap: 16px; }
+  #experts .ex-card .ex-photo { width: 76px; height: 76px; }
+  #experts::before { background-size: 351px 351px; background-repeat: repeat; }
+}
