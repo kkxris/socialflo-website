@@ -767,3 +767,23 @@ footer .footer-col h5, footer .footer-bottom span, footer p, footer h5, footer .
 #experts { --pattern-opacity: 0.06; background: #f8fbff; isolation: isolate; }
 #experts::before { content: ""; display: block; position: absolute; inset: 0; height: auto; transform: none; z-index: -1; pointer-events: none;
   background: url('../assets/px/pattern-2.png') 0 0 / 471px 1081px repeat; opacity: var(--pattern-opacity); }
+
+/* ===== Experts: one Cloud White box holding all names; Pattern 2 stays behind it =====
+   Square corners, Sky Blue hairline (brand rules). Row dividers stay inside the box;
+   the grid's own top line and the last row's bottom line are dropped so the box edge does that job. */
+#experts .ex-grid { background: #f8fbff; border: 1px solid #a9defe; padding: 6px 32px; border-radius: 0; }
+#experts .ex-role, #experts .ex-led { text-wrap: pretty; }
+@media (min-width: 901px) {
+  #experts .ex-grid > .ex-card:nth-child(3n+1):nth-last-child(-n+3),
+  #experts .ex-grid > .ex-card:nth-child(3n+1):nth-last-child(-n+3) ~ .ex-card { border-bottom: 0; }
+}
+@media (max-width: 900px) { #experts .ex-grid { padding: 6px 28px; } }
+@media (min-width: 561px) and (max-width: 900px) {
+  #experts .ex-grid > .ex-card:nth-child(2n+1):nth-last-child(-n+2),
+  #experts .ex-grid > .ex-card:nth-child(2n+1):nth-last-child(-n+2) ~ .ex-card { border-bottom: 0; }
+}
+@media (max-width: 560px) {
+  #experts .ex-grid { padding: 4px 20px; }
+  #experts .ex-grid > .ex-card:last-child { border-bottom: 0; }
+}
+#experts .nowrap { white-space: nowrap; }
