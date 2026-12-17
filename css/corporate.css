@@ -798,3 +798,12 @@ h1, h2, #corp-hero h1, section h2, #experts .corp-head h2 { font-family: var(--d
 button, input, select, textarea { font-family: var(--sans); }
 #tracks .ws-card h3 { font-family: var(--display); font-weight: 400; }
 #companies .companies-lead { font-family: var(--display); font-weight: 400; }
+
+/* ===== Experts: Pattern 2 at full strength, right side only, as laid out in the Figma "Pattern 2" frame =====
+   In Figma the pattern starts 914.5px into the 1921px frame (47.6%) and runs to the right edge, Charcoal Black
+   on Cloud White, full height. Here it starts at the same 47.6%, keeps that colour at full opacity, and the whole
+   1081px composition is scaled to the section's height (proportions kept), repeating sideways only. */
+#experts { --pattern-opacity: 1; }
+#experts::before { inset: 0 0 0 calc(914.5 / 1921 * 100%); background: url('../assets/px/pattern-2.png') 0 0 / auto 100% repeat-x; }
+/* phones: the section is much taller than wide, so keep the pattern at Figma scale (157px repeat) and repeat it down */
+@media (max-width: 560px) { #experts::before { background-size: 471px 1081px; background-repeat: repeat; } }
