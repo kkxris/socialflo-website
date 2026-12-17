@@ -857,3 +857,8 @@ main#main > section#organiser { border-bottom: 1px solid #a9defe; }
   #organiser .org-text { font-size: 18px; }
   #organiser .org-pattern { width: 58.5px; }
 }
+/* organiser: the Co-Work & logo links to coworkand.com (the same address the footer uses) */
+#organiser a.org-logo { text-decoration: none; transition: transform .2s ease; }
+#organiser a.org-logo:hover { transform: scale(1.05); }
+#organiser a.org-logo:focus-visible { outline: 2px solid #125dd6; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { #organiser a.org-logo { transition: none; } #organiser a.org-logo:hover { transform: none; } }
