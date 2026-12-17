@@ -796,3 +796,4 @@ footer .footer-col h5, footer .footer-bottom span, footer p, footer h5, footer .
 :root { --display: 'Season Mix', 'Season Mix-TRIAL', 'Source Serif 4', Georgia, 'Times New Roman', serif; --serif: var(--sans); }
 h1, h2, #corp-hero h1, section h2, #experts .corp-head h2 { font-family: var(--display); }
 button, input, select, textarea { font-family: var(--sans); }
+#tracks .ws-card h3 { font-family: var(--display); font-weight: 400; }
